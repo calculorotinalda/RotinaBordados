@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>..\..\assets\rotinabordados.ico</ApplicationIcon>
+    <AssemblyTitle>RotinaBordados Studio Pro</AssemblyTitle>
+    <Product>RotinaBordados Studio Pro</Product>
+    <Company>RotinaBordados</Company>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <Description>Estúdio CAD de Bordados Profissional com Base de Dados SQLite, Simulador TrueView e Gestão de Produção</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RotinaBordados.Domain\RotinaBordados.Domain.csproj" />
+    <ProjectReference Include="..\RotinaBordados.Engine\RotinaBordados.Engine.csproj" />
+    <ProjectReference Include="..\RotinaBordados.Data\RotinaBordados.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\assets\rotinabordados.ico" Link="assets\rotinabordados.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\assets\logo.png" Link="assets\logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

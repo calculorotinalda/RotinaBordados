@@ -1,0 +1,14 @@
+{
+  "productName": "RotinaBordados Studio Pro",
+  "version": "1.1.0",
+  "releaseDate": "2026-12-12",
+  "channel": "stable",
+  "updateManifestUrl": "https://github.com/calculorotinalda/RotinaBordados/releases/latest/download/update-manifest.json",
+  "releaseNotes": [
+    "Correcao critica de estabilidade (eliminado StackOverflowException ao selecionar/desenhar objetos).",
+    "Ferramentas de desenho melhoradas: desenho livre por arrastar + clique ponto-a-ponto, redimensionamento pelos cantos e dialogo personalizado de Letras/Monogramas.",
+    "Sistema de migracoes automaticas SQLite com backup automatico antes de cada atualizacao de esquema.",
+    "Gestor de atualizacoes integrado (Ajuda -> Verificar Atualizacoes) com validacao SHA-256 para ficheiros locais, Pen USB ou servidor HTTPS.",
+    "Instalador Inno Setup preparado para atualizacoes in-place preservando a base de dados do utilizador."
+  ]
+}
