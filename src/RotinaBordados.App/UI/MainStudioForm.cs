@@ -273,7 +273,7 @@ public sealed class MainStudioForm : Form, IStudioView
         var metaFlow = new FlowLayoutPanel
         {
             Dock = DockStyle.Right,
-            Width = 560,
+            Width = 660,
             FlowDirection = FlowDirection.RightToLeft,
             WrapContents = false,
             Padding = new Padding(0, 6, 4, 0),
@@ -356,6 +356,7 @@ public sealed class MainStudioForm : Form, IStudioView
         mHelp.DropDownItems.Add("Sobre RotinaBordados Studio Pro", null, (_, _) => ShowAboutDialog());
 
         _menuStrip.Items.AddRange(new ToolStripItem[] { mFile, mEdit, mEmb, mHelp });
+        StudioTheme.ApplyDarkMenuStyling(_menuStrip);
 
         // Primary Studio ToolStrip
         _toolStrip = new ToolStrip
@@ -1623,6 +1624,7 @@ public sealed class MainStudioForm : Form, IStudioView
             BackColor = StudioTheme.BgInput,
             ForeColor = StudioTheme.TextPrimary,
             BorderStyle = BorderStyle.FixedSingle,
+            Text = "https://github.com/calculorotinalda/RotinaBordados/releases/latest/download/update-manifest.json",
             PlaceholderText = @"https://.../update-manifest.json ou G:\Atualizacoes"
         };
 

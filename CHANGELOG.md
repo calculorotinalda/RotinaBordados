@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes do **RotinaBordados Studio Pro** são documentadas neste ficheiro.
 
+## [1.1.1] - 2026-12-12
+### Corrigido
+- Corrigido o contraste de texto em todos os menus e submenus (`Ficheiro`, `Editar`, `Bordado`, `Ajuda` e `Modelos de Gola Floral`) através de um `DarkToolStripRenderer` dedicado com texto claro de alto contraste, setas de submenu douradas e separadores visíveis.
+- Corrigida largura do cabeçalho superior direito para exibir integralmente a etiqueta `Desenho:`.
+- Pré-preenchido o URL oficial de atualizações do GitHub em `Ajuda -> Verificar Atualizações...`.
+
 ## [1.1.0] - 2026-12-12
 ### Corrigido
 - Corrigida recursão infinita (`StackOverflowException / 0xc00000fd`) no evento `SelectedIndexChanged` da lista `Cor-Objeto` ao selecionar ou criar objetos de bordado.

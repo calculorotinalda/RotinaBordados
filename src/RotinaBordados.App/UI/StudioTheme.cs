@@ -102,7 +102,73 @@ public static class StudioTheme
         };
     }
 
-    public static ToolStripProfessionalRenderer CreateDarkRenderer() => new(new DarkColorTable());
+    public static ToolStripProfessionalRenderer CreateDarkRenderer() => new DarkToolStripRenderer();
+
+    public static void ApplyDarkMenuStyling(MenuStrip menuStrip)
+    {
+        menuStrip.BackColor = BgDeep;
+        menuStrip.ForeColor = TextPrimary;
+        foreach (ToolStripItem item in menuStrip.Items)
+            StyleMenuItemRecursive(item);
+    }
+
+    private static void StyleMenuItemRecursive(ToolStripItem item)
+    {
+        item.ForeColor = TextPrimary;
+        if (item is ToolStripDropDownItem dd)
+        {
+            dd.DropDown.BackColor = BgSurface;
+            dd.DropDown.ForeColor = TextPrimary;
+            foreach (ToolStripItem child in dd.DropDownItems)
+                StyleMenuItemRecursive(child);
+        }
+    }
+
+    private sealed class DarkToolStripRenderer : ToolStripProfessionalRenderer
+    {
+        public DarkToolStripRenderer() : base(new DarkColorTable())
+        {
+            RoundedEdges = false;
+        }
+
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            if (!e.Item.Enabled)
+            {
+                e.TextColor = TextMuted;
+            }
+            else if (e.Item.ForeColor == GoldBright || e.Item.Selected)
+            {
+                e.TextColor = e.Item.ForeColor == GoldBright ? GoldBright : Color.White;
+            }
+            else
+            {
+                e.TextColor = TextPrimary;
+            }
+            base.OnRenderItemText(e);
+        }
+
+        protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
+        {
+            e.ArrowColor = e.Item?.Enabled == true ? GoldBright : TextMuted;
+            base.OnRenderArrow(e);
+        }
+
+        protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
+        {
+            using var pen = new Pen(BorderSubtle);
+            if (e.Vertical)
+            {
+                int x = e.Item.Width / 2;
+                e.Graphics.DrawLine(pen, x, 4, x, e.Item.Height - 4);
+            }
+            else
+            {
+                int y = e.Item.Height / 2;
+                e.Graphics.DrawLine(pen, 26, y, e.Item.Width - 6, y);
+            }
+        }
+    }
 
     private sealed class DarkColorTable : ProfessionalColorTable
     {
@@ -112,15 +178,17 @@ public static class StudioTheme
         public override Color ToolStripGradientMiddle => BgSurface;
         public override Color ToolStripGradientEnd => BgSurface;
         public override Color ToolStripDropDownBackground => BgSurface;
-        public override Color ImageMarginGradientBegin => BgSurface;
-        public override Color ImageMarginGradientMiddle => BgSurface;
-        public override Color ImageMarginGradientEnd => BgSurface;
+        public override Color ImageMarginGradientBegin => BgDeep;
+        public override Color ImageMarginGradientMiddle => BgDeep;
+        public override Color ImageMarginGradientEnd => BgDeep;
+        public override Color MenuBorder => GoldAccent;
         public override Color MenuItemSelected => BgElevated;
         public override Color MenuItemSelectedGradientBegin => BgElevated;
         public override Color MenuItemSelectedGradientEnd => BgElevated;
-        public override Color MenuItemBorder => GoldAccent;
         public override Color MenuItemPressedGradientBegin => BgElevated;
+        public override Color MenuItemPressedGradientMiddle => BgElevated;
         public override Color MenuItemPressedGradientEnd => BgElevated;
+        public override Color MenuItemBorder => GoldAccent;
         public override Color ToolStripBorder => BorderSubtle;
         public override Color SeparatorDark => BorderSubtle;
         public override Color SeparatorLight => BgElevated;
